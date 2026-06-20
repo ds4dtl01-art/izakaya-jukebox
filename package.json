@@ -1,0 +1,17 @@
+{
+  "name": "izakaya-jukebox",
+  "version": "1.0.0",
+  "description": "80s Citypop style Izakaya Jukebox Fullstack Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "ws": "^8.17.0",
+    "yt-search": "^2.10.4"
+  },
+  "author": "Antigravity",
+  "license": "MIT"
+}

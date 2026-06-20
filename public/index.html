@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Izakaya Jukebox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="client.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="neon-title">CITYPOP</div>
+      <div class="neon-subtitle">JUKEBOX</div>
+      <p class="izakaya-name">🏮 이자카야 신청곡 🏮</p>
+    </header>
+
+    <main>
+      <div class="form-container">
+        <div class="input-group">
+          <label for="requester">신청자명 (닉네임/테이블 번호)</label>
+          <input type="text" id="requester" placeholder="예: 3번 테이블" maxlength="15">
+        </div>
+        <div class="input-group">
+          <label for="title">노래 제목 <span class="required">*</span></label>
+          <input type="text" id="title" placeholder="신청할 곡명을 입력하세요" required>
+        </div>
+        <div class="input-group">
+          <label for="artist">가수 이름</label>
+          <input type="text" id="artist" placeholder="가수 이름을 쓰면 더 정확해요">
+        </div>
+        
+        <button id="submit-btn" type="button">
+          <span class="btn-text">신청곡 보내기 🎵</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+
+      <div id="status-message" class="status-message hidden"></div>
+    </main>
+
+    <footer>
+      <p>© 80s Cyber Izakaya Jukebox</p>
+    </footer>
+  </div>
+  <script src="client.js"></script>
+</body>
+</html>

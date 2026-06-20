@@ -1,0 +1,671 @@
+:root {
+  --neon-pink: #ff007f;
+  --neon-blue: #00f0ff;
+  --neon-purple: #9400d3;
+  --dark-bg: #0b071e;
+  --panel-bg: rgba(22, 16, 42, 0.75);
+  --text-color: #ffffff;
+  --text-dim: #9b93be;
+  --retro-yellow: #fff35a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+  background-color: var(--dark-bg);
+  background-image: 
+    linear-gradient(180deg, rgba(11, 7, 30, 0.92) 0%, rgba(22, 13, 49, 0.97) 100%),
+    radial-gradient(circle at 10% 20%, rgba(255, 0, 127, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.2) 0%, transparent 40%);
+  color: var(--text-color);
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 20px;
+  height: calc(100vh - 40px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* 네온 카드 공통 스타일 */
+.neon-card {
+  background: var(--panel-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 0, 127, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(255, 0, 127, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.neon-text-pink {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-pink), 0 0 15px var(--neon-pink);
+}
+
+.neon-text-blue {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+}
+
+.neon-text-purple {
+  color: #fff;
+  text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-purple), 0 0 15px var(--neon-purple);
+}
+
+/* 좌측 사이드바 */
+.sidebar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recommendations-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+#recommendation-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#recommendation-list li {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--neon-pink);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#recommendation-list li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);
+}
+
+#recommendation-list .rec-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+#recommendation-list .rec-artist {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.qr-panel {
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.qr-container {
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 15px 0;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  display: inline-block;
+}
+
+.qr-container img {
+  width: 140px;
+  height: 140px;
+  display: block;
+}
+
+.wifi-info {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 5px;
+}
+
+.wifi-info span {
+  color: #fff;
+  font-weight: 700;
+}
+
+.url-info {
+  font-size: 0.85rem;
+  color: var(--neon-blue);
+  font-weight: 600;
+  word-break: break-all;
+  letter-spacing: 0.5px;
+}
+
+/* 중앙 영역 */
+.player-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.main-header {
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-pink);
+}
+
+.logo span {
+  color: var(--neon-blue);
+  text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-blue);
+}
+
+.tagline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--retro-yellow);
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* LP 턴테이블 */
+.lp-player-container {
+  margin: 20px 0;
+  position: relative;
+}
+
+.turntable {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #2d2645 0%, #17112b 100%);
+  border: 4px solid rgba(255, 0, 127, 0.4);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(255, 0, 127, 0.2);
+}
+
+.platter {
+  width: 290px;
+  height: 290px;
+  background: #110c22;
+  border-radius: 50%;
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  box-shadow: inset 0 0 10px #000;
+}
+
+.vinyl {
+  width: 270px;
+  height: 270px;
+  background: radial-gradient(circle, #222 20%, #050505 60%, #151515 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+  transform: rotate(0deg);
+  transition: transform 0.5s ease-out;
+}
+
+.vinyl.playing {
+  animation: spin 3.5s linear infinite;
+}
+
+.vinyl-grooves {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image: 
+    repeating-radial-gradient(
+      rgba(255, 255, 255, 0) 0px,
+      rgba(255, 255, 255, 0) 3px,
+      rgba(255, 255, 255, 0.03) 4px,
+      rgba(255, 255, 255, 0) 5px
+    );
+}
+
+.vinyl-label {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-blue) 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: 90px;
+  left: 90px;
+  border: 3px solid #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.vinyl-label .label-text {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* 톤암 */
+.tonearm {
+  position: absolute;
+  top: 20px;
+  right: -20px;
+  width: 90px;
+  height: 220px;
+  pointer-events: none;
+  transform-origin: 45px 35px;
+  transform: rotate(0deg);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 10;
+}
+
+.tonearm.playing {
+  transform: rotate(26deg);
+}
+
+.tonearm-base {
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #555 0%, #222 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  border: 3px solid #666;
+}
+
+.tonearm-arm {
+  width: 8px;
+  height: 160px;
+  background: linear-gradient(to right, #999, #bbb, #777);
+  position: absolute;
+  top: 45px;
+  left: 41px;
+  border-radius: 4px;
+}
+
+.tonearm-cartridge {
+  width: 14px;
+  height: 28px;
+  background: #333;
+  border: 1px solid #ff007f;
+  position: absolute;
+  top: 195px;
+  left: 38px;
+  border-radius: 2px;
+}
+
+/* 현재 곡 카드 */
+.now-playing-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 12px;
+  padding: 15px 25px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.now-playing-indicator {
+  font-size: 0.75rem;
+  color: var(--neon-blue);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.current-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current-artist {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current-requester {
+  font-size: 0.8rem;
+  color: var(--retro-yellow);
+}
+
+/* 우측 사이드바 */
+.sidebar-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.queue-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.queue-count {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.queue-list-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.queue-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.queue-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.queue-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.25);
+}
+
+.queue-item-thumb {
+  width: 45px;
+  height: 45px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.queue-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.queue-item-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-item-artist {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-item-requester {
+  font-size: 0.7rem;
+  color: var(--retro-yellow);
+  margin-top: 2px;
+}
+
+.queue-item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.queue-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.queue-btn-top {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+.queue-btn-top:hover {
+  background: var(--neon-blue);
+  color: #000;
+}
+
+.queue-btn-del {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+}
+
+.queue-btn-del:hover {
+  background: var(--neon-pink);
+  color: #fff;
+}
+
+/* 컨트롤 패널 */
+.control-panel {
+  flex-shrink: 0;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.ctrl-btn {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.4rem;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctrl-btn:hover {
+  background: var(--neon-purple);
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 10px var(--neon-purple);
+  transform: translateY(-2px);
+}
+
+/* 레트로 버튼 */
+.btn-retro {
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-align: center;
+  margin-top: auto;
+}
+
+.btn-retro:hover {
+  box-shadow: 0 0 12px var(--neon-pink);
+  transform: translateY(-1px);
+}
+
+.btn-retro.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-retro.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+/* 모달 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+  display: none !important;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 550px;
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+  padding: 30px;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 0 5px var(--neon-blue);
+  text-align: center;
+}
+
+.modal-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.rec-input-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255,255,255,0.03);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.rec-input-item .index-label {
+  font-size: 0.8rem;
+  color: var(--neon-blue);
+  font-weight: 700;
+}
+
+.rec-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.rec-input-row input {
+  flex: 1;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 8px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.rec-input-row input:focus {
+  border-color: var(--neon-blue);
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 애니메이션 */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 0, 127, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 127, 0.4);
+}

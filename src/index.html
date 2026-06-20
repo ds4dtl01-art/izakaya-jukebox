@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citypop Izakaya Jukebox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 좌측 영역: 추천곡 + QR 코드 -->
+    <aside class="sidebar-left">
+      <div class="neon-card recommendations-panel">
+        <h2 class="section-title neon-text-pink">TODAY'S PICK</h2>
+        <ul id="recommendation-list">
+          <!-- JS로 동적 렌더링 -->
+        </ul>
+        <button id="admin-mode-btn" class="btn-retro">추천곡 편집</button>
+      </div>
+      
+      <div class="neon-card qr-panel">
+        <h2 class="section-title neon-text-blue">REQUEST HERE</h2>
+        <div class="qr-container">
+          <img id="qr-image" src="" alt="QR Code">
+        </div>
+        <p class="wifi-info">📶 Wi-Fi: <span>매장 Wi-Fi에 연결해주세요</span></p>
+        <p class="url-info" id="connect-url">http://127.0.0.1:3000</p>
+      </div>
+    </aside>
+
+    <!-- 중앙 영역: 현재 재생 정보 + LP 플레이어 -->
+    <main class="player-main">
+      <header class="main-header">
+        <h1 class="logo">MIDNIGHT <span>CITYPOP</span> JUKEBOX</h1>
+        <p class="tagline">昭和레트로 • 80s Cyber Izakaya</p>
+      </header>
+
+      <div class="lp-player-container">
+        <!-- LP 플레이어 외관 및 레코드 -->
+        <div class="turntable">
+          <div class="platter">
+            <div class="vinyl" id="vinyl-record">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label" id="vinyl-label">
+                <!-- 앨범 아트 혹은 시티팝 로고 -->
+                <div class="label-text">CITYPOP</div>
+              </div>
+            </div>
+          </div>
+          <!-- 톤암 (바늘) -->
+          <div class="tonearm" id="tonearm">
+            <div class="tonearm-base"></div>
+            <div class="tonearm-arm"></div>
+            <div class="tonearm-cartridge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 현재 곡 메타데이터 -->
+      <div class="now-playing-card">
+        <div class="now-playing-indicator">NOW PLAYING</div>
+        <h2 class="current-title" id="current-title">재생할 곡을 신청해주세요</h2>
+        <h3 class="current-artist" id="current-artist">-</h3>
+        <p class="current-requester" id="current-requester">신청자: -</p>
+      </div>
+
+      <!-- 숨겨진 유튜브 플레이어 영역 -->
+      <div id="youtube-player-wrapper" style="position: absolute; width: 1px; height: 1px; opacity: 0.01; overflow: hidden; pointer-events: none;">
+        <div id="yt-player"></div>
+      </div>
+    </main>
+
+    <!-- 우측 영역: 신청곡 대기열 + 재생 컨트롤러 -->
+    <aside class="sidebar-right">
+      <div class="neon-card queue-panel">
+        <div class="queue-header">
+          <h2 class="section-title neon-text-purple">PLAYLIST QUEUE</h2>
+          <span class="queue-count" id="queue-count">0곡 대기 중</span>
+        </div>
+        <div class="queue-list-wrapper">
+          <ul id="queue-list" class="queue-list">
+            <!-- 대기열 동적 생성 -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- 사장님 전용 재생 컨트롤 패널 -->
+      <div class="neon-card control-panel">
+        <h2 class="section-title">JUKEBOX CONTROL</h2>
+        <div class="control-buttons">
+          <button id="btn-play-pause" class="ctrl-btn" title="재생/일시정지">⏸</button>
+          <button id="btn-next" class="ctrl-btn" title="다음 곡 건너뛰기">⏭</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 관리자 모드 모달 -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content neon-card">
+      <h2 class="modal-title">오늘의 추천곡 관리</h2>
+      <div class="modal-inputs" id="rec-inputs-container">
+        <!-- 4개의 추천곡 수정 폼 -->
+      </div>
+      <div class="modal-actions">
+        <button id="btn-modal-save" class="btn-retro">저장하기</button>
+        <button id="btn-modal-close" class="btn-retro btn-secondary">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
